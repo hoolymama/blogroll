@@ -14,6 +14,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
+import SearchBox from "@/components/SearchBox";
 import config from "../../site.config.js";
 
 const SIDEBAR_WIDTH = 200;
@@ -103,6 +104,7 @@ const CommonLayout = ({ children }) => {
         backgroundColor: "background.default",
       }}
     >
+      <SearchBox />
       <NavList value={value} onNav={handleNav} />
     </Box>
   );
@@ -135,6 +137,7 @@ const CommonLayout = ({ children }) => {
               },
             }}
           >
+            <SearchBox onNavigate={() => setDrawerOpen(false)} />
             <NavList value={value} onNav={handleNav} />
           </Drawer>
         </>
