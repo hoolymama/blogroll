@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Brainstorm session data
+.superpowers/
+
+# Generated search index
+public/data/search-index.json
