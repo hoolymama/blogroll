@@ -1,4 +1,5 @@
 import ThemeRegistry from "@/components/ThemeRegistry";
+import CommonLayout from "@/components/CommonLayout";
 import config from "../../site.config.js";
 import "./globals.css";
 
@@ -28,7 +29,9 @@ const RootLayout = ({ children }) => {
       </head>
       <body style={{ height: "100%", margin: 0, padding: 0, fontFamily: `'${config.fonts.body}', sans-serif` }}>
         <ThemeRegistry>
-          {children}
+          <CommonLayout>
+            {children}
+          </CommonLayout>
         </ThemeRegistry>
       </body>
     </html>
