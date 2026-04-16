@@ -48,11 +48,13 @@ const NavList = ({ value, onNav }) => (
       >
         <ListItemText
           primary={item.label}
-          primaryTypographyProps={{
-            sx: {
-              color: value === i ? "primary.main" : "text.primary",
-              fontWeight: value === i ? 600 : 400,
-              fontSize: "0.9rem",
+          slotProps={{
+            primary: {
+              sx: {
+                color: value === i ? "primary.main" : "text.primary",
+                fontWeight: value === i ? 600 : 400,
+                fontSize: "0.9rem",
+              },
             },
           }}
         />

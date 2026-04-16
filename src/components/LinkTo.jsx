@@ -1,4 +1,5 @@
 import Link from "next/link";
+import config from "../../site.config.js";
 
 const LinkTo = ({ href, children, newTab = false, ...props }) => {
   const targetProps = newTab
@@ -8,7 +9,7 @@ const LinkTo = ({ href, children, newTab = false, ...props }) => {
   return (
     <Link
       href={href}
-      style={{ color: "#05d3c3", textDecoration: "none", fontWeight: 700 }}
+      style={{ color: config.colors.link, textDecoration: "none", fontWeight: 700 }}
       {...targetProps}
       {...props}
     >

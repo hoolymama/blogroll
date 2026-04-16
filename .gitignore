@@ -45,3 +45,4 @@ next-env.d.ts
 
 # Generated search index
 public/data/search-index.json
+.gstack/

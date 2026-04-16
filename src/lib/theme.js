@@ -29,6 +29,9 @@ const palette = {
     thumb: colors.border,
     active: colors.textSecondary,
   },
+  link: {
+    main: colors.link,
+  },
 };
 
 const fontFamily = `var(--font-body), sans-serif`;
@@ -62,6 +65,11 @@ const theme = createTheme({
           minHeight: "100vh",
           margin: 0,
           padding: 0,
+        },
+        a: {
+          color: palette.link.main,
+          textDecoration: "none",
+          "&:hover": { textDecoration: "underline" },
         },
         "*::-webkit-scrollbar": { width: "16px", backgroundColor: palette.scrollBar.track },
         "*::-webkit-scrollbar-thumb": {

@@ -12,26 +12,99 @@ This is a sample case study. Edit this file or create new `.mdx` files in the `c
 Write your content in markdown. You can use standard formatting like **bold**, *italic*, and [links](https://example.com).
 
 <CaptionedImage
-  src="/assets/example/placeholder.png"
-  alt="Placeholder image"
-  caption="Replace this with your own image"
-  size={400}
+  src="/assets/example/carter.jpg"
+  alt="Portrait from the Flannels Films and Stills shoot"
+  caption="A still image embedded with CaptionedImage"
+  size={600}
 />
 
 <Admonition title="Tip">
   Drop your images in `public/assets/your-project/` and reference them by path.
 </Admonition>
 
+## Motion Work
+
+<CaptionedVideo
+  src="/assets/example/blue-silk.mov"
+  caption="Blue silk simulation — embedded with CaptionedVideo"
+  size={600}
+/>
+
 ## Code Examples
 
-You can include syntax-highlighted code:
+A Python utility from a Maya painting pipeline that narrows stroke playback to the range produced by a given brush/paint pair:
 
-<CodeBlock language="javascript">
-{`const greeting = "Hello, world!";
-console.log(greeting);`}
-</CodeBlock>
+```python
+import pymel.core as pm
+
+
+def cull(node, brush_id, paint_id, after):
+    node.attr("strokeGate0").set(0)
+    node.attr("strokeGate1").set(999999999)
+    found = False
+    num_clusters = pm.paintingQuery(node, cc=True)
+    stroke_count = 0
+    if after:
+        for i in range(num_clusters):
+            stroke_count += pm.paintingQuery(node, ci=i, sc=True)
+            b_id = pm.paintingQuery(node, ci=i, cbi=True)
+            p_id = pm.paintingQuery(node, ci=i, cpi=True)
+            if b_id == brush_id and p_id == paint_id:
+                found = True
+                next_stroke_id = stroke_count + 1
+        if found:
+            node.attr("strokeGate1").set(next_stroke_id)
+    else:
+        for i in range(num_clusters):
+            b_id = pm.paintingQuery(node, ci=i, cbi=True)
+            p_id = pm.paintingQuery(node, ci=i, cpi=True)
+            if b_id == brush_id and p_id == paint_id:
+                found = True
+                break
+            stroke_count += pm.paintingQuery(node, ci=i, sc=True)
+        if found:
+            node.attr("strokeGate0").set(stroke_count)
+    if not found:
+        pm.warning("No cluster with given brush and paint IDs %d / %d" % (brush_id, paint_id))
+```
+
+And the abstract C++ base class for a Maya image-merge node:
+
+```cpp
+#ifndef _cImgMerge
+#define _cImgMerge
+
+#include <maya/MPxNode.h>
+#include <maya/MTypeId.h>
+
+#include "cImgData.h"
+
+class cImgMerge : public MPxNode
+{
+public:
+    cImgMerge();
+    virtual ~cImgMerge();
+    virtual MStatus compute(const MPlug &plug, MDataBlock &data);
+    virtual bool isAbstractClass() const { return true; }
+    virtual MStatus process(MDataBlock &data, const CImgList<unsigned char> &images,
+        CImg<unsigned char> &result);
+    static void *creator();
+    static MStatus initialize();
+    static MTypeId id;
+
+protected:
+    /** @brief Array of input images to merge */
+    static MObject aInput;
+    /** @brief Controls whether to invert the merged result */
+    static MObject aInvert;
+    /** @brief Output merged image */
+    static MObject aOutput;
+};
+
+#endif
+```
 
 <Quotation
-  quote="The best way to predict the future is to invent it."
-  author="Alan Kay"
+  quote="Plan without fear or compromise"
+  author="Isambard Kingdom Brunel"
 />

@@ -16,16 +16,20 @@ export default {
     background: "#0c0c0c",
     surface: "#181818",
     border: "#203040",
+    link: "#05d3c3",
   },
 
+
+
   fonts: {
-    heading: "Montserrat",
+    heading: "Lora",
     body: "Montserrat",
   },
 
   pages: [
     { slug: "example", label: "Example Project" },
+    { slug: "secret-work", label: "Secret Work", password: "brunel" },
   ],
 
-  masterPassword: null,
+  masterPassword: "openall",
 };

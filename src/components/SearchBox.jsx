@@ -30,6 +30,8 @@ const SearchBox = ({ onNavigate }) => {
               { name: "text", weight: 1 },
             ],
             threshold: 0.3,
+            ignoreLocation: true,
+            minMatchCharLength: 2,
             includeMatches: true,
           })
         );
@@ -77,12 +79,14 @@ const SearchBox = ({ onNavigate }) => {
           setOpen(true);
         }}
         onFocus={() => query && setOpen(true)}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon sx={{ fontSize: 18, color: "text.secondary" }} />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon sx={{ fontSize: 18, color: "text.secondary" }} />
+              </InputAdornment>
+            ),
+          },
         }}
         sx={{
           "& .MuiOutlinedInput-root": {

@@ -19,7 +19,7 @@ const Admonition = ({ title = "Note", children }) => {
       >
         {title}
       </Typography>
-      <Typography variant="body1">{children}</Typography>
+      <Typography variant="body1" component="div">{children}</Typography>
     </Box>
   );
 };

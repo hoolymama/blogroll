@@ -10,7 +10,7 @@ const Article = ({ children, width = 900, sx = {} }) => {
         width: "100%",
         maxWidth: `${width}px`,
         margin: "auto",
-        height: "100%",
+        minHeight: "100%",
         ...sx,
       }}
     >

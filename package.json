@@ -2,9 +2,10 @@
   "name": "blogroll",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/build-search-index.js && next build",
+    "build": "node scripts/build-search-index.mjs && next build",
     "start": "next start",
     "lint": "echo no linter configured"
   },

@@ -23,6 +23,7 @@ const components = {
   Quotation,
   LinkTo,
   BodyParagraph,
+  pre: CodeBlock,
 };
 
 export const getContentSlugs = () => {
